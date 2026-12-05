@@ -13,3 +13,15 @@ export function getErrorMessage(error: unknown, fallback = 'Ocurrió un error in
 
   return fallback
 }
+
+export function getValidationErrors(error: unknown): Record<string, string> {
+  if (isAxiosError(error) && error.response?.status === 422) {
+    const errors = (error.response.data as { errors?: Record<string, string[]> })?.errors ?? {}
+
+    return Object.fromEntries(
+      Object.entries(errors).map(([field, messages]) => [field, messages[0] ?? '']),
+    )
+  }
+
+  return {}
+}
