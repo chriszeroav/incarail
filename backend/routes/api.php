@@ -1,6 +1,8 @@
 <?php
 
+use App\Enums\Permission;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function () {
@@ -11,4 +13,15 @@ Route::prefix('auth')->group(function () {
         Route::post('logout', [AuthController::class, 'logout']);
         Route::get('me', [AuthController::class, 'me']);
     });
+});
+
+Route::middleware('auth:api')->group(function () {
+    Route::get('users', [UserController::class, 'index'])
+        ->middleware('permission:'.Permission::UsersView->value);
+    Route::post('users', [UserController::class, 'store'])
+        ->middleware('permission:'.Permission::UsersManage->value);
+    Route::put('users/{user}', [UserController::class, 'update'])
+        ->middleware('permission:'.Permission::UsersManage->value);
+    Route::patch('users/{user}/status', [UserController::class, 'updateStatus'])
+        ->middleware('permission:'.Permission::UsersManage->value);
 });
