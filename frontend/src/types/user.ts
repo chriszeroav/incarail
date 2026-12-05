@@ -10,19 +10,7 @@ export interface User {
 export interface Role {
   id: number
   name: string
-  permissions: string[]
-}
-
-export interface PaginationMeta {
-  current_page: number
-  last_page: number
-  per_page: number
-  total: number
-}
-
-export interface Paginated<T> {
-  data: T[]
-  meta: PaginationMeta
+  permissions?: string[]
 }
 
 export interface UserPayload {
@@ -30,4 +18,10 @@ export interface UserPayload {
   email: string
   password?: string
   role: string
+}
+
+export interface UserListParams {
+  search?: string
+  page?: number
+  perPage?: number
 }

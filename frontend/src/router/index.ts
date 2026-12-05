@@ -32,6 +32,12 @@ const router = createRouter({
           meta: { title: 'Inicio' },
         },
         {
+          path: 'users',
+          name: 'users',
+          component: () => import('@/views/users/UsersView.vue'),
+          meta: { title: 'Usuarios', can: { action: 'view', subject: 'users' } },
+        },
+        {
           path: 'forbidden',
           name: 'forbidden',
           component: () => import('@/views/ForbiddenView.vue'),

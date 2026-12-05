@@ -2,7 +2,7 @@
 import { computed, type Component } from 'vue'
 import { useRouter, type RouteLocationRaw } from 'vue-router'
 import { useAbility } from '@casl/vue'
-import { House, LogOut } from '@lucide/vue'
+import { House, LogOut, Users } from '@lucide/vue'
 import { useAuthStore } from '@/stores/auth'
 import type { AppAbility } from '@/plugins/casl'
 import { BaseAvatar, BaseButton } from '@/components/ui'
@@ -21,7 +21,15 @@ const auth = useAuthStore()
 const router = useRouter()
 const { can } = useAbility<AppAbility>()
 
-const navItems: NavItem[] = [{ title: 'Inicio', icon: House, to: { name: 'home' } }]
+const navItems: NavItem[] = [
+  { title: 'Inicio', icon: House, to: { name: 'home' } },
+  {
+    title: 'Usuarios',
+    icon: Users,
+    to: { name: 'users' },
+    can: { action: 'view', subject: 'users' },
+  },
+]
 
 const visibleItems = computed(() =>
   navItems.filter((item) => !item.can || can(item.can.action, item.can.subject)),
