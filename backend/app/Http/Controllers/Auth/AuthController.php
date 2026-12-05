@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
-use App\Http\Resources\UserResource;
+use App\Http\Resources\AuthUserResource;
 use App\Services\Auth\AuthService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -25,7 +25,7 @@ class AuthController extends Controller
             'data' => [
                 'access_token' => $result->accessToken,
                 'token_type' => 'Bearer',
-                'user' => new UserResource($result->user),
+                'user' => new AuthUserResource($result->user),
             ],
         ]);
     }
@@ -37,8 +37,8 @@ class AuthController extends Controller
         return response()->noContent();
     }
 
-    public function me(Request $request): UserResource
+    public function me(Request $request): AuthUserResource
     {
-        return new UserResource($request->user());
+        return new AuthUserResource($request->user());
     }
 }
