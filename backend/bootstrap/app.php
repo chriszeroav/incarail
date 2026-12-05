@@ -1,6 +1,6 @@
 <?php
 
-use App\Exceptions\FootballData\FootballDataException;
+use App\Exceptions\ApiExceptionRenderer;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -20,15 +20,17 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => RoleMiddleware::class,
             'permission' => PermissionMiddleware::class,
         ]);
+
+        $middleware->redirectGuestsTo(
+            fn (Request $request) => $request->is('api/*') ? null : '/'
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson()
         );
 
-        $exceptions->render(fn (FootballDataException $e) => response()->json(
-            ['message' => $e->getMessage()],
-            $e->status(),
-            $e->headers(),
-        ));
+        $exceptions->render(
+            fn (Throwable $e, Request $request) => (new ApiExceptionRenderer())($e, $request)
+        );
     })->create();

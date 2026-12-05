@@ -2,7 +2,10 @@
 
 use App\Enums\Permission;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\CompetitionController;
+use App\Http\Controllers\PlayerController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\TeamController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,4 +30,18 @@ Route::middleware('auth:api')->group(function () {
         ->middleware('permission:'.Permission::UsersManage->value);
     Route::get('roles', [RoleController::class, 'index'])
         ->middleware('permission:'.Permission::RolesView->value);
+
+    Route::get('competitions', [CompetitionController::class, 'index'])
+        ->middleware('permission:'.Permission::CompetitionsView->value);
+    Route::get('competitions/{competition}', [CompetitionController::class, 'show'])
+        ->where('competition', '[A-Za-z0-9]+')
+        ->middleware('permission:'.Permission::CompetitionsView->value);
+
+    Route::get('team', [TeamController::class, 'index'])
+        ->middleware('permission:'.Permission::TeamsView->value);
+    Route::get('team/{team}', [TeamController::class, 'show'])
+        ->middleware('permission:'.Permission::TeamsView->value);
+
+    Route::get('players', [PlayerController::class, 'index'])
+        ->middleware('permission:'.Permission::PlayersView->value);
 });
