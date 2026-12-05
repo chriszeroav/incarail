@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            PassportClientSeeder::class,
             RolesAndPermissionsSeeder::class,
             UserSeeder::class,
         ]);

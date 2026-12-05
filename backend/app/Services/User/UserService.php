@@ -41,8 +41,14 @@ final class UserService
     }
 
     /** @param array{name?: string, email?: string, password?: ?string, role?: string} $data */
-    public function update(User $user, array $data): User
+    public function update(User $user, array $data, User $actor): User
     {
+        if (isset($data['role']) && $user->is($actor) && ! $user->hasRole($data['role'])) {
+            throw ValidationException::withMessages([
+                'role' => 'No puedes cambiar tu propio rol.',
+            ]);
+        }
+
         return DB::transaction(function () use ($user, $data) {
             $user->fill(array_intersect_key($data, array_flip(['name', 'email'])));
 
