@@ -42,5 +42,5 @@ return [
         'timeout' => (int) env('FOOTBALL_DATA_TIMEOUT', 10),
         'cache_ttl_hours' => (int) env('FOOTBALL_DATA_CACHE_TTL_HOURS', 24),
     ],
-    
+
 ];

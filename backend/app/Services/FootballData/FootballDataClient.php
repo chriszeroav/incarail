@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\RateLimiter;
 final class FootballDataClient
 {
     private const RATE_LIMITER_KEY = 'football-data:requests';
+
     private const WINDOW_SECONDS = 60;
 
     public function __construct(
@@ -58,12 +59,12 @@ final class FootballDataClient
     {
         return match (true) {
             $response->successful() => $response->json(),
-            $response->status() === 404 => throw new FootballDataNotFoundException(),
-            $response->status() === 403 => throw new FootballDataForbiddenException(),
+            $response->status() === 404 => throw new FootballDataNotFoundException,
+            $response->status() === 403 => throw new FootballDataForbiddenException,
             $response->status() === 429 => throw new FootballDataRateLimitedException(
                 (int) ($response->header('X-RequestCounter-Reset') ?: self::WINDOW_SECONDS)
             ),
-            default => throw new FootballDataUnavailableException(),
+            default => throw new FootballDataUnavailableException,
         };
     }
 

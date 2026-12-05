@@ -36,8 +36,8 @@ class UserController extends Controller
     public function update(UpdateUserRequest $request, User $user): UserResource
     {
         return new UserResource(
-        $this->userService->update($user, $request->validated(), $request->user())
-    );
+            $this->userService->update($user, $request->validated(), $request->user())
+        );
     }
 
     public function updateStatus(UpdateUserStatusRequest $request, User $user): UserResource
