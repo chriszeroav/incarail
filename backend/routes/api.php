@@ -2,6 +2,7 @@
 
 use App\Enums\Permission;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\RoleController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,4 +25,6 @@ Route::middleware('auth:api')->group(function () {
         ->middleware('permission:'.Permission::UsersManage->value);
     Route::patch('users/{user}/status', [UserController::class, 'updateStatus'])
         ->middleware('permission:'.Permission::UsersManage->value);
+    Route::get('roles', [RoleController::class, 'index'])
+        ->middleware('permission:'.Permission::RolesView->value);
 });
