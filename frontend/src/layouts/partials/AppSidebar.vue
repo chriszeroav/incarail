@@ -2,7 +2,7 @@
 import { computed, type Component } from 'vue'
 import { useRouter, type RouteLocationRaw } from 'vue-router'
 import { useAbility } from '@casl/vue'
-import { House, LogOut, Users } from '@lucide/vue'
+import { House, LogOut, Shield, Shirt, Trophy, Users } from '@lucide/vue'
 import { useAuthStore } from '@/stores/auth'
 import type { AppAbility } from '@/plugins/casl'
 import { BaseAvatar, BaseButton } from '@/components/ui'
@@ -23,6 +23,24 @@ const { can } = useAbility<AppAbility>()
 
 const navItems: NavItem[] = [
   { title: 'Inicio', icon: House, to: { name: 'home' } },
+  {
+    title: 'Competiciones',
+    icon: Trophy,
+    to: { name: 'competitions' },
+    can: { action: 'view', subject: 'competitions' },
+  },
+  {
+    title: 'Equipos',
+    icon: Shield,
+    to: { name: 'teams' },
+    can: { action: 'view', subject: 'teams' },
+  },
+  {
+    title: 'Jugadores',
+    icon: Shirt,
+    to: { name: 'players' },
+    can: { action: 'view', subject: 'players' },
+  },
   {
     title: 'Usuarios',
     icon: Users,

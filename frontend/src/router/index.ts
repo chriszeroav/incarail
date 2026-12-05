@@ -32,6 +32,50 @@ const router = createRouter({
           meta: { title: 'Inicio' },
         },
         {
+          path: 'competitions',
+          meta: { can: { action: 'view', subject: 'competitions' } },
+          children: [
+            {
+              path: '',
+              name: 'competitions',
+              component: () => import('@/views/competitions/CompetitionsView.vue'),
+              meta: { title: 'Competiciones' },
+            },
+            {
+              path: ':identifier',
+              name: 'competition-detail',
+              component: () => import('@/views/competitions/CompetitionDetailView.vue'),
+              props: true,
+              meta: { title: 'Competición' },
+            },
+          ],
+        },
+        {
+          path: 'teams',
+          meta: { can: { action: 'view', subject: 'teams' } },
+          children: [
+            {
+              path: '',
+              name: 'teams',
+              component: () => import('@/views/teams/TeamsView.vue'),
+              meta: { title: 'Equipos' },
+            },
+            {
+              path: ':id(\\d+)',
+              name: 'team-detail',
+              component: () => import('@/views/teams/TeamDetailView.vue'),
+              props: (route) => ({ id: Number(route.params.id) }),
+              meta: { title: 'Equipo' },
+            },
+          ],
+        },
+        {
+          path: 'players',
+          name: 'players',
+          component: () => import('@/views/players/PlayersView.vue'),
+          meta: { title: 'Jugadores', can: { action: 'view', subject: 'players' } },
+        },
+        {
           path: 'users',
           name: 'users',
           component: () => import('@/views/users/UsersView.vue'),
